@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Buka Puasa</title>
+
+<style>
+
+body{
+margin:0;
+font-family:"Comic Sans MS", cursive;
+overflow-x:hidden;
+}
+
+.slide{
+width:100%;
+height:100vh;
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+box-sizing:border-box;
+}
+
+h1,h2,h3,p{
+margin:10px 0;
+}
+
+.nextBtn{
+margin-top:30px;
+padding:12px 25px;
+background:#2ecc71;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+.countdown{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.timeBox{
+background:#27ae60;
+color:white;
+padding:10px;
+border-radius:8px;
+width:60px;
+}
+
+.icon{
+font-size:18px;
+margin:8px 0;
+}
+
+textarea{
+width:80%;
+height:80px;
+border-radius:10px;
+padding:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<section class="slide" style="background-image:url('backgroundramadhan.jpeg'); color:black;">
+
+<h2>Undangan Buka Puasa Bersama</h2>
+
+<h1 style="font-family:'Georgia Pro Cond Black', Georgia; font-size:32px;">
+Ustazah Sella Shauqila
+</h1>
+
+<p>Sabtu, 14 Maret 2026</p>
+
+<div class="countdown">
+<div class="timeBox"><span id="hari"></span><br>Hari</div>
+<div class="timeBox"><span id="jam"></span><br>Jam</div>
+<div class="timeBox"><span id="menit"></span><br>Menit</div>
+<div class="timeBox"><span id="detik"></span><br>Detik</div>
+</div>
+
+<p style="margin-top:20px">
+Barang siapa ingin dilapangkan rezekinya dan ditambah umurnya,<br>
+maka hendaklah menjalin silaturahim
+<br><br>
+(HR Bukhari)
+</p>
+
+<button class="nextBtn" onclick="nextSlide()">Berikutnya</button>
+
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" style="background-image:url('backgrounddua.jpeg'); display:none;">
+
+<h2 style="color:green; font-size:26px;">
+Assalamualaikum Warahmatullahi Wabarakatuh
+</h2>
+
+<p>
+Dalam rangka mempererat tali silaturahmi antar masyarakat,
+maka kami segenap pengurus mengundang keluarga masyarakat
+untuk hadir dalam kegiatan <b>"Buka Puasa Bersama"</b>
+yang akan dilaksanakan pada:
+</p>
+
+<p class="icon">📅 Sabtu, 14 Maret 2026</p>
+<p class="icon">⏰ Pukul: 16.00 WIB - Selesai</p>
+<p class="icon">👕 Dresscode: Earth Tone</p>
+<p class="icon">📍 Tempat: Saung Berkah</p>
+
+<button class="nextBtn" onclick="nextSlide()">Berikutnya</button>
+
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" style="background-image:url('backgroundtiga.jpeg'); color:black; display:none;">
+
+<h1>Susunan Acara</h1>
+
+<p>D Pembukaan</p>
+<p>D Tausiyah</p>
+<p>D Sesi Bebas</p>
+<p>D Berbuka Puasa</p>
+<p>D Sholat Maghrib</p>
+<p>D Foto-foto / dokumentasi</p>
+<p>D Makan Malam</p>
+
+<button class="nextBtn" onclick="nextSlide()">Berikutnya</button>
+
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" style="background-image:url('backgroundempat.jpeg'); display:none;">
+
+<h1>Galeri Foto</h1>
+
+<img src="bukber.jpeg" width="280" style="border-radius:10px;">
+
+<p>Foto bukber tahun lalu 😊</p>
+
+<button class="nextBtn" onclick="nextSlide()">Berikutnya</button>
+
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" style="background:#f5f5f5; display:none;">
+
+<h1>Konfirmasi Kehadiran</h1>
+
+<textarea placeholder="Tulis komentar atau konfirmasi hadir..."></textarea>
+
+<p style="margin-top:40px">
+bukber with ♥️ shofinadiya
+</p>
+
+</section>
+
+<script>
+
+let currentSlide = 0;
+let slides = document.querySelectorAll(".slide");
+
+function nextSlide(){
+slides[currentSlide].style.display="none";
+currentSlide++;
+slides[currentSlide].style.display="flex";
+}
+
+const targetDate = new Date("March 14, 2026 00:00:00").getTime();
+
+setInterval(function(){
+
+let now = new Date().getTime();
+let distance = targetDate - now;
+
+let hari = Math.floor(distance/(1000*60*60*24));
+let jam = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let menit = Math.floor((distance%(1000*60*60))/(1000*60));
+let detik = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("hari").innerHTML=hari;
+document.getElementById("jam").innerHTML=jam;
+document.getElementById("menit").innerHTML=menit;
+document.getElementById("detik").innerHTML=detik;
+
+},1000);
+
+</script>
+
+</body>
+</html>
